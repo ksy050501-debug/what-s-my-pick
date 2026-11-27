@@ -48,6 +48,7 @@ footer{margin-top:24px;font-size:13px}summary{cursor:pointer;font-weight:700}foo
 <div class="row" id="damage-row"><div class="label" id="damage-label">딜 계열</div><div class="options" role="group" aria-labelledby="damage-label"></div></div>
 <div class="row" id="types-row"><div class="label" id="types-label">챔피언 유형</div><div class="options" role="group" aria-labelledby="types-label"></div></div>
 <div class="row" id="mage-row" hidden><div class="label" id="mage-label">메이지 세부</div><div class="options" role="group" aria-labelledby="mage-label"></div></div>
+<div class="row" id="utility-row"><div class="label" id="utility-label">특수 능력</div><div class="options" role="group" aria-labelledby="utility-label"></div></div>
 <div class="search-row">
 <input id="query" type="search" aria-label="챔피언 이름 검색" placeholder="챔피언 이름 검색">
 <button id="reset" type="button">초기화</button>
@@ -62,7 +63,7 @@ footer{margin-top:24px;font-size:13px}summary{cursor:pointer;font-weight:700}foo
 <details>
 <summary>분류 기준과 이름 출처</summary>
 <p>AD·AP는 해당 빌드로 딜을 보충할 수 있는지를 기준으로 붙였습니다. 두 빌드가 가능하면 양쪽에서 검색됩니다. 주된 빌드가 탱·보호 중심인 일부 챔피언은 딜 계열 필터를 비우면 볼 수 있습니다.</p>
-<p>유형은 픽할 때 맡길 수 있는 역할을 기준으로 분류했습니다. 이니시·받아치기는 후보 카드에서 비교할 수 있습니다. 메이지 세부 조건을 여러 개 선택하면 선택한 조건을 모두 만족하는 후보가 나옵니다.</p>
+<p>유형은 픽할 때 맡길 수 있는 역할을 기준으로 분류했습니다. 받아치기는 광역 군중 제어로 상대의 진입을 끊을 수 있는 능력을 뜻하며, 이니시 태그가 함께 붙습니다. 글로벌 궁극기와 그랩으로도 후보를 좁힐 수 있습니다. 메이지 세부 조건을 여러 개 선택하면 선택한 조건을 모두 만족하는 후보가 나옵니다.</p>
 <p>챔피언 이름은 <a href="https://www.leagueoflegends.com/ko-kr/champions/">라이엇 공식 한국어 목록</a>을 사용했습니다. 분류는 픽을 돕기 위해 직접 적용한 기준입니다.</p>
 </details>
 </footer>
@@ -70,7 +71,7 @@ footer{margin-top:24px;font-size:13px}summary{cursor:pointer;font-weight:700}foo
 <script>
 const roster = [
   {"name":"가렌","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"갈리오","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"갈리오","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기","글로벌 궁극기"]},
   {"name":"갱플랭크","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"그라가스","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"그레이브즈","types":["브루저","원딜"],"damage":["AD"],"mage":[],"fight":[]},
@@ -79,101 +80,101 @@ const roster = [
   {"name":"나미","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"나서스","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"나피리","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"노틸러스","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"녹턴","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":["이니시"]},
+  {"name":"노틸러스","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"녹턴","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":["이니시","글로벌 궁극기"]},
   {"name":"누누와 윌럼프","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시"]},
   {"name":"니달리","types":["암살자","메이지"],"damage":["AP"],"mage":["폭딜","포킹"],"fight":[]},
   {"name":"니코","types":["메이지"],"damage":["AP"],"mage":["폭딜"],"fight":["이니시","받아치기"]},
-  {"name":"닐라","types":["브루저","원딜"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"닐라","types":["브루저","원딜"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"다리우스","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"다이애나","types":["브루저"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"드레이븐","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"라이즈","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
-  {"name":"라칸","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"다이애나","types":["브루저"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"드레이븐","types":["원딜"],"damage":["AD"],"mage":[],"fight":["글로벌 궁극기"]},
+  {"name":"라이즈","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["글로벌 궁극기"]},
+  {"name":"라칸","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"람머스","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시"]},
   {"name":"럭스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":[]},
-  {"name":"럼블","types":["브루저","메이지"],"damage":["AP"],"mage":["지속딜"],"fight":[]},
-  {"name":"레나타 글라스크","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["받아치기"]},
+  {"name":"럼블","types":["브루저"],"damage":["AP"],"mage":[],"fight":[]},
+  {"name":"레나타 글라스크","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"레넥톤","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"레오나","types":["탱커"],"damage":[],"mage":[],"fight":["이니시"]},
+  {"name":"레오나","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"렉사이","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"렐","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"렐","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"렝가","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"로크","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"로크","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
   {"name":"루시안","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"룰루","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["받아치기"]},
+  {"name":"룰루","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"르블랑","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"리 신","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"리 신","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
   {"name":"리븐","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"리산드라","types":["메이지"],"damage":["AP"],"mage":["폭딜"],"fight":["이니시","받아치기"]},
-  {"name":"릴리아","types":["브루저"],"damage":["AP"],"mage":[],"fight":[]},
+  {"name":"릴리아","types":["브루저"],"damage":["AP"],"mage":[],"fight":["이니시"]},
   {"name":"마스터 이","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"마오카이","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"말자하","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
   {"name":"말파이트","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"멜","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":["받아치기"]},
+  {"name":"멜","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":[]},
   {"name":"모데카이저","types":["브루저"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"모르가나","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩"],"fight":["받아치기"]},
-  {"name":"문도 박사","types":["탱커","브루저"],"damage":[],"mage":[],"fight":[]},
+  {"name":"모르가나","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩"],"fight":["이니시","받아치기"]},
+  {"name":"문도 박사","types":["탱커"],"damage":["AP"],"mage":[],"fight":[]},
   {"name":"미스 포츈","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"밀리오","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["받아치기"]},
-  {"name":"바드","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"밀리오","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":[]},
+  {"name":"바드","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시"]},
   {"name":"바루스","types":["원딜"],"damage":["AP","AD"],"mage":[],"fight":[]},
   {"name":"바이","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
   {"name":"베이가","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":[]},
   {"name":"베인","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"벡스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":["받아치기"]},
+  {"name":"벡스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":["이니시","받아치기"]},
   {"name":"벨베스","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"벨코즈","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":[]},
-  {"name":"볼리베어","types":["탱커","브루저"],"damage":["AD","AP"],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"브라움","types":["탱커","유틸 서포터"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"브라이어","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"볼리베어","types":["탱커","브루저"],"damage":["AD","AP"],"mage":[],"fight":[]},
+  {"name":"브라움","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"브라이어","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"브랜드","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜","포킹"],"fight":[]},
   {"name":"블라디미르","types":["메이지"],"damage":["AP"],"mage":["지속딜"],"fight":[]},
-  {"name":"블리츠크랭크","types":["탱커","유틸 서포터"],"damage":[],"mage":[],"fight":["이니시"]},
+  {"name":"블리츠크랭크","types":["탱커"],"damage":[],"mage":[],"fight":["그랩"]},
   {"name":"비에고","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"빅토르","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
-  {"name":"뽀삐","types":["탱커","브루저"],"damage":[],"mage":[],"fight":["받아치기"]},
+  {"name":"뽀삐","types":["탱커","브루저"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"사미라","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"사이온","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"사이온","types":["탱커"],"damage":["AD"],"mage":[],"fight":["이니시"]},
   {"name":"사일러스","types":["브루저","메이지"],"damage":["AP"],"mage":["폭딜"],"fight":[]},
-  {"name":"샤코","types":["암살자"],"damage":["AP","AD"],"mage":[],"fight":["이니시"]},
-  {"name":"세나","types":["원딜","유틸 서포터"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"세라핀","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩","포킹"],"fight":["받아치기"]},
-  {"name":"세주아니","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"샤코","types":["암살자"],"damage":["AP","AD"],"mage":[],"fight":[]},
+  {"name":"세나","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"세라핀","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩","포킹"],"fight":["이니시","받아치기"]},
+  {"name":"세주아니","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"세트","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"소나","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":[]},
+  {"name":"소나","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"소라카","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"쉔","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"쉔","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기","글로벌 궁극기"]},
   {"name":"쉬바나","types":["브루저"],"damage":["AP","AD"],"mage":[],"fight":["이니시"]},
   {"name":"스몰더","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"스웨인","types":["브루저","메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["받아치기"]},
-  {"name":"스카너","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"스웨인","types":["브루저","메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
+  {"name":"스카너","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"시비르","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"신 짜오","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"신드라","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":["받아치기"]},
+  {"name":"신드라","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":["이니시","받아치기"]},
   {"name":"신지드","types":["탱커","브루저"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"쓰레쉬","types":["유틸 서포터"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"쓰레쉬","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기","그랩"]},
   {"name":"아리","types":["암살자","메이지"],"damage":["AP"],"mage":["폭딜"],"fight":[]},
   {"name":"아무무","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"아우렐리온 솔","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
+  {"name":"아우렐리온 솔","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["이니시","받아치기"]},
   {"name":"아이번","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"아지르","types":["메이지"],"damage":["AP"],"mage":["지속딜"],"fight":["받아치기"]},
+  {"name":"아지르","types":["메이지"],"damage":["AP"],"mage":["지속딜"],"fight":["이니시","받아치기"]},
   {"name":"아칼리","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
   {"name":"아크샨","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"아트록스","types":["브루저"],"damage":["AD"],"mage":[],"fight":["받아치기"]},
+  {"name":"아트록스","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"아펠리오스","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"알리스타","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"알리스타","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"암베사","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"애니","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":["이니시"]},
-  {"name":"애니비아","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["받아치기"]},
-  {"name":"애쉬","types":["원딜"],"damage":["AD"],"mage":[],"fight":["이니시"]},
+  {"name":"애니","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":["이니시","받아치기"]},
+  {"name":"애니비아","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
+  {"name":"애쉬","types":["원딜"],"damage":["AD"],"mage":[],"fight":["글로벌 궁극기"]},
   {"name":"야스오","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"에코","types":["암살자"],"damage":["AP"],"mage":[],"fight":["이니시"]},
-  {"name":"엘리스","types":["암살자"],"damage":["AP"],"mage":[],"fight":["이니시"]},
+  {"name":"에코","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
+  {"name":"엘리스","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
   {"name":"오공","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"오로라","types":["메이지"],"damage":["AP"],"mage":["폭딜","포킹"],"fight":[]},
-  {"name":"오른","types":["탱커"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"오른","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기","글로벌 궁극기"]},
   {"name":"오리아나","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":["이니시","받아치기"]},
   {"name":"올라프","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"요네","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
@@ -185,30 +186,30 @@ const roster = [
   {"name":"유미","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":[]},
   {"name":"이렐리아","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"이블린","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"이즈리얼","types":["원딜"],"damage":["AP","AD"],"mage":[],"fight":[]},
-  {"name":"일라오이","types":["브루저"],"damage":["AD"],"mage":[],"fight":["받아치기"]},
-  {"name":"자르반 4세","types":["탱커","브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"자야","types":["원딜"],"damage":["AD"],"mage":[],"fight":["받아치기"]},
-  {"name":"자이라","types":["메이지"],"damage":["AP"],"mage":["스탠딩","포킹"],"fight":["받아치기"]},
-  {"name":"자크","types":["탱커"],"damage":[],"mage":[],"fight":["이니시"]},
+  {"name":"이즈리얼","types":["원딜"],"damage":["AP","AD"],"mage":[],"fight":["글로벌 궁극기"]},
+  {"name":"일라오이","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"자르반 4세","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":["이니시"]},
+  {"name":"자야","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"자이라","types":["메이지"],"damage":["AP"],"mage":["스탠딩","포킹"],"fight":["이니시","받아치기"]},
+  {"name":"자크","types":["탱커"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"자헨","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"잔나","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["받아치기"]},
-  {"name":"잭스","types":["브루저"],"damage":["AD"],"mage":[],"fight":["받아치기"]},
+  {"name":"잔나","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"잭스","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"제드","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"제라스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":[]},
-  {"name":"제리","types":["원딜"],"damage":["AP","AD"],"mage":[],"fight":[]},
+  {"name":"제라스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":["글로벌 궁극기"]},
+  {"name":"제리","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"제이스","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"조이","types":["메이지"],"damage":["AP"],"mage":["폭딜","포킹"],"fight":[]},
   {"name":"직스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","폭딜","포킹"],"fight":[]},
   {"name":"진","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"질리언","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩"],"fight":["받아치기"]},
-  {"name":"징크스","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"초가스","types":["탱커","메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":["받아치기"]},
-  {"name":"카르마","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩","포킹"],"fight":["받아치기"]},
+  {"name":"질리언","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩"],"fight":[]},
+  {"name":"징크스","types":["원딜"],"damage":["AD"],"mage":[],"fight":["글로벌 궁극기"]},
+  {"name":"초가스","types":["탱커","메이지"],"damage":["AP"],"mage":["스탠딩","폭딜"],"fight":[]},
+  {"name":"카르마","types":["메이지","유틸 서포터"],"damage":["AP"],"mage":["스탠딩","포킹"],"fight":[]},
   {"name":"카밀","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
   {"name":"카사딘","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"카서스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
-  {"name":"카시오페아","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["받아치기"]},
+  {"name":"카서스","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["글로벌 궁극기"]},
+  {"name":"카시오페아","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["이니시","받아치기"]},
   {"name":"카이사","types":["원딜"],"damage":["AP","AD"],"mage":[],"fight":[]},
   {"name":"카직스","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"카타리나","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
@@ -217,39 +218,40 @@ const roster = [
   {"name":"케이틀린","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"케인","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"케일","types":["원딜","메이지"],"damage":["AP","AD"],"mage":["지속딜"],"fight":[]},
-  {"name":"코그모","types":["원딜"],"damage":["AP"],"mage":[],"fight":[]},
+  {"name":"코그모","types":["원딜"],"damage":[],"mage":[],"fight":[]},
   {"name":"코르키","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"퀸","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"크산테","types":["탱커","브루저"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
-  {"name":"클레드","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"키아나","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"퀸","types":["원딜","암살자"],"damage":["AD"],"mage":[],"fight":[]},
+  {"name":"크산테","types":["탱커","브루저"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"클레드","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시","글로벌 궁극기"]},
+  {"name":"키아나","types":["암살자"],"damage":["AD"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"킨드레드","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"타릭","types":["유틸 서포터"],"damage":[],"mage":[],"fight":["이니시","받아치기"]},
+  {"name":"타릭","types":["유틸 서포터"],"damage":["AP"],"mage":[],"fight":["이니시","받아치기"]},
   {"name":"탈론","types":["암살자"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"탈리야","types":["메이지"],"damage":["AP"],"mage":["지속딜","폭딜"],"fight":["받아치기"]},
-  {"name":"탐 켄치","types":["탱커"],"damage":[],"mage":[],"fight":["받아치기"]},
+  {"name":"탈리야","types":["메이지"],"damage":["AP"],"mage":["지속딜","폭딜"],"fight":["이니시","받아치기"]},
+  {"name":"탐 켄치","types":["탱커"],"damage":["AP"],"mage":[],"fight":[]},
   {"name":"트런들","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"트리스타나","types":["원딜"],"damage":["AD"],"mage":[],"fight":["받아치기"]},
+  {"name":"트리스타나","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"트린다미어","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
-  {"name":"트위스티드 페이트","types":["메이지","원딜"],"damage":["AP","AD"],"mage":["스탠딩","지속딜"],"fight":["이니시"]},
-  {"name":"트위치","types":["원딜"],"damage":["AP","AD"],"mage":[],"fight":[]},
+  {"name":"트위스티드 페이트","types":["메이지","원딜"],"damage":["AP","AD"],"mage":["스탠딩","지속딜"],"fight":["글로벌 궁극기"]},
+  {"name":"트위치","types":["원딜"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"티모","types":["원딜","메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
   {"name":"파이크","types":["암살자","유틸 서포터"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"판테온","types":["브루저","암살자"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"피들스틱","types":["메이지"],"damage":["AP"],"mage":["폭딜"],"fight":["이니시","받아치기"]},
+  {"name":"피들스틱","types":["메이지"],"damage":["AP"],"mage":["폭딜"],"fight":["이니시"]},
   {"name":"피오라","types":["브루저"],"damage":["AD"],"mage":[],"fight":[]},
   {"name":"피즈","types":["암살자"],"damage":["AP"],"mage":[],"fight":[]},
-  {"name":"하이머딩거","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":["받아치기"]},
+  {"name":"하이머딩거","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜"],"fight":[]},
   {"name":"헤카림","types":["브루저"],"damage":["AD"],"mage":[],"fight":["이니시"]},
-  {"name":"흐웨이","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜","폭딜","포킹"],"fight":["받아치기"]}
+  {"name":"흐웨이","types":["메이지"],"damage":["AP"],"mage":["스탠딩","지속딜","폭딜","포킹"],"fight":[]}
 ];
 
 const choices = {
   damage: ["AD", "AP"],
   types: ["탱커", "브루저", "암살자", "원딜", "메이지", "유틸 서포터"],
-  mage: ["스탠딩", "지속딜", "폭딜", "포킹"]
+  mage: ["스탠딩", "지속딜", "폭딜", "포킹"],
+  utility: ["글로벌 궁극기", "그랩"]
 };
-const state = {damage: "", types: "", mage: new Set()};
+const state = {damage: "", types: "", mage: new Set(), utility: new Set()};
 const query = document.getElementById("query");
 const results = document.getElementById("results");
 const count = document.getElementById("count");
@@ -263,6 +265,7 @@ function matches(champion, search) {
   return (!state.damage || champion.damage.includes(state.damage))
     && (!state.types || champion.types.includes(state.types))
     && (state.types !== "메이지" || [...state.mage].every(tag => champion.mage.includes(tag)))
+    && [...state.utility].every(tag => champion.fight.includes(tag))
     && normalize(champion.name).includes(search);
 }
 
@@ -294,7 +297,7 @@ function render() {
   document.getElementById("mage-row").hidden = state.types !== "메이지";
   for (const button of document.querySelectorAll("[data-filter]")) {
     const {filter, value} = button.dataset;
-    const selected = filter === "mage" ? state.mage.has(value) : state[filter] === value;
+    const selected = state[filter] instanceof Set ? state[filter].has(value) : state[filter] === value;
     button.setAttribute("aria-pressed", String(selected));
   }
   const search = normalize(query.value);
@@ -312,9 +315,9 @@ for (const [filter, values] of Object.entries(choices)) {
     button.dataset.filter = filter;
     button.dataset.value = value;
     button.addEventListener("click", () => {
-      if (filter === "mage") {
-        if (state.mage.has(value)) state.mage.delete(value);
-        else state.mage.add(value);
+      if (state[filter] instanceof Set) {
+        if (state[filter].has(value)) state[filter].delete(value);
+        else state[filter].add(value);
       } else {
         state[filter] = state[filter] === value ? "" : value;
         if (filter === "types" && state.types !== "메이지") state.mage.clear();
@@ -330,6 +333,7 @@ document.getElementById("reset").addEventListener("click", () => {
   state.damage = "";
   state.types = "";
   state.mage.clear();
+  state.utility.clear();
   query.value = "";
   render();
 });
